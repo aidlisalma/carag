@@ -5,10 +5,7 @@ description = "Confidence-Aware Adaptive RAG for cybersecurity knowledge retriev
 requires-python = ">=3.11"
 
 dependencies = [
-    # settings / env
-    "pydantic-settings>=2.3.0",
-
-    # we'll add more as we build each module
+    "python-dotenv>=1.0.0",
 ]
 
 [project.optional-dependencies]
