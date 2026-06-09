@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv
+.env
+
+data/raw/*
+data/processed/
+data/chroma/
+!data/raw/.gitkeep
+
+models/
+mlruns/
+
+.DS_Store

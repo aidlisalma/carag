@@ -1,0 +1,29 @@
+[project]
+name = "carag"
+version = "0.1.0"
+description = "Confidence-Aware Adaptive RAG for cybersecurity knowledge retrieval"
+requires-python = ">=3.11"
+
+dependencies = [
+    # settings / env
+    "pydantic-settings>=2.3.0",
+
+    # we'll add more as we build each module
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.4.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
