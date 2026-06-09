@@ -1,7 +1,17 @@
 import json
+import os
+
+
+def _safe_path(path, allowed_dir="data/raw"):
+    abs_path = os.path.realpath(path)
+    abs_allowed = os.path.realpath(allowed_dir)
+    if not abs_path.startswith(abs_allowed):
+        raise ValueError(f"Path '{path}' is outside the allowed directory.")
+    return abs_path
 
 
 def parse_mitre(path="data/raw/mitre_attack.json"):
+    path = _safe_path(path)
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -48,8 +58,6 @@ def parse_mitre(path="data/raw/mitre_attack.json"):
 
 
 def parse_owasp(data_dir="data/raw"):
-    import os
-
     categories = []
 
     for i in range(1, 11):
@@ -60,7 +68,7 @@ def parse_owasp(data_dir="data/raw"):
             print(f"  warning: {filename} not found, skipping")
             continue
 
-        with open(path, "r", encoding="utf-8") as f:
+        with open(_safe_path(path), "r", encoding="utf-8") as f:
             content = f.read()
 
         category_id = f"A{i:02d}:2021"
@@ -82,6 +90,7 @@ def parse_owasp(data_dir="data/raw"):
 
 
 def parse_nist(path="data/raw/nist_800_53.json"):
+    path = _safe_path(path)
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
