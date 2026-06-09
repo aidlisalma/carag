@@ -33,6 +33,7 @@ def chunk_document(doc, max_chars=1500, overlap=150):
             "source": doc["source"],
             "metadata": {
                 **doc["metadata"],
+                "source": doc["source"],
                 "original_id": doc["id"],
                 "chunk_index": i,
                 "total_chunks": len(chunks),
