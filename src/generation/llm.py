@@ -1,3 +1,4 @@
+import html
 import math
 
 import requests
@@ -33,10 +34,10 @@ def _get_groq_client():
 
 
 def _build_messages(query, context):
-    truncated = query[:MAX_QUERY_LENGTH]
+    safe_query = html.escape(query[:MAX_QUERY_LENGTH])
     user_content = (
         f"<context>\n{context}\n</context>\n\n"
-        f"<question>\n{truncated}\n</question>"
+        f"<question>\n{safe_query}\n</question>"
     )
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
