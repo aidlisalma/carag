@@ -2,6 +2,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from src.generation.llm import generate
+from src.config import CONSISTENCY_MODEL
 
 _model = None
 
@@ -9,7 +10,7 @@ _model = None
 def _get_model():
     global _model
     if _model is None:
-        _model = SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
+        _model = SentenceTransformer(CONSISTENCY_MODEL, device="cpu")
     return _model
 
 

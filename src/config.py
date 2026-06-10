@@ -11,6 +11,7 @@ LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
 
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-m3")
 RERANKER_MODEL = os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+CONSISTENCY_MODEL = os.getenv("CONSISTENCY_MODEL", "all-MiniLM-L6-v2")
 TOP_K_RETRIEVAL = int(os.getenv("TOP_K_RETRIEVAL", "20"))
 TOP_K_RERANK = int(os.getenv("TOP_K_RERANK", "5"))
 
@@ -21,3 +22,4 @@ RERANKER_GATE = float(os.getenv("RERANKER_GATE", "0.15"))
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 CHROMA_DIR = os.getenv("CHROMA_DIR", "./data/chroma")
 MAX_QUERY_LENGTH = int(os.getenv("MAX_QUERY_LENGTH", "500"))
+API_URL = os.getenv("API_URL", "http://localhost:8000")
