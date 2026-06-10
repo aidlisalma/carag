@@ -20,3 +20,4 @@ RERANKER_GATE = float(os.getenv("RERANKER_GATE", "0.15"))
 
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 CHROMA_DIR = os.getenv("CHROMA_DIR", "./data/chroma")
+MAX_QUERY_LENGTH = int(os.getenv("MAX_QUERY_LENGTH", "500"))
