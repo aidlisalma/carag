@@ -16,6 +16,7 @@ TOP_K_RERANK = int(os.getenv("TOP_K_RERANK", "5"))
 
 CONFIDENCE_HIGH = float(os.getenv("CONFIDENCE_HIGH", "0.72"))
 CONFIDENCE_MEDIUM = float(os.getenv("CONFIDENCE_MEDIUM", "0.42"))
+RERANKER_GATE = float(os.getenv("RERANKER_GATE", "0.15"))
 
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 CHROMA_DIR = os.getenv("CHROMA_DIR", "./data/chroma")

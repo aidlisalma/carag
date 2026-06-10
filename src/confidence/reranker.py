@@ -36,4 +36,19 @@ def rerank(query, chunks, top_k=5):
             "reranker_score": round(_sigmoid(float(raw)), 4),
         })
 
+    sources_in_pool = {c["source"] for c in chunks}
+    sources_in_results = {c["source"] for c in results}
+
+    for source in sources_in_pool - sources_in_results:
+        best = next(
+            (
+                {**chunk, "reranker_score": round(_sigmoid(float(raw)), 4)}
+                for chunk, raw in scored
+                if chunk["source"] == source
+            ),
+            None,
+        )
+        if best:
+            results.append(best)
+
     return results

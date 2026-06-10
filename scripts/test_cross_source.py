@@ -47,7 +47,7 @@ vector_sim = ranked[0]["score"]
 reranker_score = ranked[0]["reranker_score"]
 
 final = compute_score(vector_sim, reranker_score, logprob_score, cscore)
-label = get_label(final)
+label = get_label(final, max_reranker=reranker_score)
 
 print(f"\n=== Final Score ===")
 print(f"  vector_sim:        {vector_sim}")
