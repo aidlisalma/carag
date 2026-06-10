@@ -9,7 +9,7 @@ _reranker = None
 def _get_reranker():
     global _reranker
     if _reranker is None:
-        _reranker = CrossEncoder(RERANKER_MODEL)
+        _reranker = CrossEncoder(RERANKER_MODEL, device="cpu")
     return _reranker
 
 
