@@ -30,6 +30,16 @@ services:
     depends_on:
       - ollama
 
+  dashboard:
+    build: .
+    command: streamlit run src/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://carag:8000
+    depends_on:
+      - carag
+
 volumes:
   ollama_data:
   hf_cache:
